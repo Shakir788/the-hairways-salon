@@ -13,7 +13,7 @@ const AiBarber = () => {
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll logic (sirf jab chat khuli ho)
+  // Auto-scroll logic (Whenever messages change or chat opens)
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -34,12 +34,12 @@ const AiBarber = () => {
     if (!input.trim()) return;
     const userMessage = input;
     
-    // Welcome bubble hatao agar hai toh
+    
     setShowWelcome(false); 
     
-    // Naya message user side add kiya
+    
     const newUserMsg = { role: 'user', text: userMessage };
-    const newHistory = [...messages, newUserMsg]; // Purani chat + Naya message (Memory)
+    const newHistory = [...messages, newUserMsg]; 
 
     setMessages(prev => [...prev, newUserMsg]);
     setInput('');
